@@ -1,0 +1,26 @@
+{
+ "2stems-vocals.onnx": {
+  "bytes": 11422654,
+  "sha256": "141b9de2b689d755c0f452b74a4e7c6e3ca21d62b9331ccebbe5165575d1e886"
+ },
+ "2stems-accompaniment.onnx": {
+  "bytes": 11422654,
+  "sha256": "de34e0a788c6e1d3b730b0837833d942ed0f3c420c761781607b98612bed8d91"
+ },
+ "4stems-vocals.onnx": {
+  "bytes": 11422720,
+  "sha256": "5bfcb680c0a00fcfe1811169d1142a42494b3c9925f2ec8075da6191942d08af"
+ },
+ "4stems-drums.onnx": {
+  "bytes": 11422720,
+  "sha256": "94c46ec670bcff89bf86144b0de30228f676e0d43bb6787c1675f464f997ed76"
+ },
+ "4stems-bass.onnx": {
+  "bytes": 11422720,
+  "sha256": "98dc96b462d1dbb7173c0b0a7bc862ca108ea90415dd1c88194ad70cd27161aa"
+ },
+ "4stems-other.onnx": {
+  "bytes": 11422720,
+  "sha256": "f0d57f77d7dbdecb23cd0b9b7c4334a6b9627b91c00bc270c31fee134f462bdb"
+ }
+}

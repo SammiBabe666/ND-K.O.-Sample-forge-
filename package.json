@@ -1,0 +1,17 @@
+{
+  "name": "nola-drift-ko-sample-forge",
+  "version": "1.0.0",
+  "description": "K.O. Sample Forge by Nola Drift: sample preparation for the EP-133, EP-1320 and EP-40. Unofficial.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Nola Drift",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/serve.js app",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "build": "node tools/build.js",
+    "test:browser": "node tests/e2e/run.js",
+    "preview": "node tools/build.js && node tools/serve.js dist"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "about": "The one place device facts live. Every number was read from teenage engineering's own pages on the 'verified' date. When a firmware update changes something, edit it here, change 'verified', and run: npm test. See docs/DEVICES.md.",
+  "revision": "2026-12-21",
+  "megabyte": 1048576,
+  "devices": [
+    {
+      "id": "ep133",
+      "name": "EP-133",
+      "nick": "K.O. II",
+      "color": "#ff5a1f",
+      "verified": "2026-12-21",
+      "firmware": "2.6.1",
+      "guide": "https://teenage.engineering/guides/ep-133",
+      "memory": {
+        "totalMB": 128,
+        "userMB": 128,
+        "options": [
+          { "mb": 128, "label": "128 MB (current model)" },
+          { "mb": 64, "label": "64 MB (first model)" }
+        ],
+        "note": "The factory sounds live in the same memory until you delete them, so a full 128 MB is only free on an emptied unit. The first model, sold before 2026, has 64 MB."
+      },
+      "slots": {
+        "max": 999, "from": 1, "to": 999,
+        "categories": [
+          { "from": 1, "to": 99, "name": "kicks" },
+          { "from": 100, "to": 199, "name": "snares" },
+          { "from": 200, "to": 299, "name": "hi-hats" },
+          { "from": 300, "to": 399, "name": "percussion" },
+          { "from": 400, "to": 499, "name": "bass" },
+          { "from": 500, "to": 599, "name": "melodic sounds" }
+        ],
+        "note": "999 slots or 128 MB, whichever comes first. The guide names no category for slots 600-999."
+      },
+      "audio": { "nativeRate": 46875, "nativeBits": 16, "keepsLowerRates": true },
+      "voices": { "mono": 16, "stereo": 12 },
+      "length": { "mono": 40, "stereo": 20, "confirmed": true, "note": "40-second mono recording needs OS 2.5 or newer. Older firmware stops at 20 seconds." },
+      "chop": { "live": true, "auto": true, "equal": true },
+      "folders": { "kick": "kicks", "snare": "snares", "hat": "hi-hats", "perc": "percussion", "bass": "bass", "melodic": "melodic", "vocal": "vocals", "loop": "loops", "texture": "textures", "fx": "fx", "other": "samples" },
+      "sources": [
+        { "what": "slots, memory, slot categories", "url": "https://teenage.engineering/guides/ep-133/modes" },
+        { "what": "lower sample rates kept, chopping", "url": "https://teenage.engineering/guides/ep-133/functions" },
+        { "what": "40-second mono recording, OS 2.5", "url": "https://teenage.engineering/guides/ep-133/whats-new" },
+        { "what": "voices, sampling format", "url": "https://teenage.engineering/store/ep-133" }
+      ]
+    },
+    {
+      "id": "ep1320",
+      "name": "EP-1320",
+      "nick": "Medieval",
+      "color": "#d6a94f",
+      "verified": "2026-12-21",
+      "firmware": "1.5",
+      "guide": "https://teenage.engineering/guides/ep-1320",
+      "memory": {
+        "totalMB": 128,
+        "userMB": 32,
+        "options": [ { "mb": 32, "label": "32 MB (your samples)" } ],
+        "note": "128 MB in total, but 96 MB is built-in sound that can't be erased. Your own samples get 32 MB."
+      },
+      "slots": {
+        "max": 500, "from": 221, "to": 999,
+        "categories": [
+          { "from": 1, "to": 69, "name": "drums (built in)", "rom": true },
+          { "from": 70, "to": 114, "name": "phrases (built in)", "rom": true },
+          { "from": 115, "to": 127, "name": "instruments (built in)", "rom": true },
+          { "from": 128, "to": 155, "name": "one shots (built in)", "rom": true },
+          { "from": 156, "to": 220, "name": "sfx and foley (built in)", "rom": true },
+          { "from": 221, "to": 999, "name": "your sounds" }
+        ],
+        "note": "Up to 500 of your own samples or 32 MB, whichever comes first. Your sounds live in slots 221-999."
+      },
+      "audio": { "nativeRate": 46875, "nativeBits": 16, "keepsLowerRates": null },
+      "voices": { "mono": 12, "stereo": 6 },
+      "length": { "mono": 20, "stereo": 20, "confirmed": false, "note": "teenage engineering publishes no maximum length for this one, and the OS 1.5 notes don't mention longer mono recording. 20 seconds is used here as a careful guess, not a confirmed limit." },
+      "chop": { "live": true, "auto": true, "equal": false },
+      "folders": { "kick": "drums", "snare": "drums", "hat": "drums", "perc": "drums", "bass": "drones and bass", "melodic": "instruments", "vocal": "chants and voices", "loop": "phrases", "texture": "atmospheres", "fx": "foley", "other": "relics" },
+      "sources": [
+        { "what": "500 user samples, 32 MB, slot ranges", "url": "https://teenage.engineering/guides/ep-1320/modes" },
+        { "what": "memory split, voices, sampling format", "url": "https://teenage.engineering/products/ep-1320" },
+        { "what": "chopping, mono and stereo sampling", "url": "https://teenage.engineering/guides/ep-1320/functions" },
+        { "what": "OS 1.5 contents", "url": "https://teenage.engineering/downloads/ep-1320" }
+      ]
+    },
+    {
+      "id": "ep40",
+      "name": "EP-40",
+      "nick": "Riddim",
+      "color": "#3fbf7f",
+      "verified": "2026-12-21",
+      "firmware": "2.6.1",
+      "guide": "https://teenage.engineering/guides/ep-40",
+      "memory": {
+        "totalMB": 128,
+        "userMB": 122,
+        "options": [
+          { "mb": 122, "label": "122 MB (usable, firmware 1.0.5 and newer)" },
+          { "mb": 120, "label": "120 MB (usable, before 1.0.5)" },
+          { "mb": 32, "label": "32 MB (what some shops say is free from new)" }
+        ],
+        "note": "128 MB of system memory, of which teenage engineering's release notes call 122 MB usable for samples. The factory sounds and artist projects share it until you delete them. Some shops quote 32 MB free, so check the EP Sample Tool for your own unit."
+      },
+      "slots": {
+        "max": 999, "from": 1, "to": 999,
+        "categories": [
+          { "from": 1, "to": 99, "name": "kicks" },
+          { "from": 100, "to": 199, "name": "snares" },
+          { "from": 200, "to": 299, "name": "hi-hats" },
+          { "from": 300, "to": 399, "name": "percussion" },
+          { "from": 400, "to": 499, "name": "bass" },
+          { "from": 500, "to": 599, "name": "melodic sounds" }
+        ],
+        "note": "999 slots or the memory, whichever comes first. The guide names no category for slots 600-999."
+      },
+      "audio": { "nativeRate": 46875, "nativeBits": 16, "keepsLowerRates": true },
+      "voices": { "mono": 16, "stereo": 12 },
+      "length": { "mono": 40, "stereo": 20, "confirmed": true, "note": "40-second mono recording needs OS 2.5 or newer. Older firmware stops at 20 seconds." },
+      "chop": { "live": true, "auto": true, "equal": true },
+      "folders": { "kick": "drums", "snare": "drums", "hat": "drums", "perc": "percussion", "bass": "bass", "melodic": "skanks and keys", "vocal": "vocal drops", "loop": "riddims", "texture": "dub textures", "fx": "sirens and fx", "other": "samples" },
+      "sources": [
+        { "what": "slots, memory, slot categories", "url": "https://teenage.engineering/guides/ep-40/modes" },
+        { "what": "122 MB usable sample space", "url": "https://teenage.engineering/downloads/ep-40" },
+        { "what": "lower sample rates kept, chopping", "url": "https://teenage.engineering/guides/ep-40/functions" },
+        { "what": "40-second mono recording, OS 2.5", "url": "https://teenage.engineering/guides/ep-40/whats-new" },
+        { "what": "voices, sampling format", "url": "https://teenage.engineering/store/ep-40" }
+      ]
+    }
+  ]
+}

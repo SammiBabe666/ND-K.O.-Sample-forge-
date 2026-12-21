@@ -1,0 +1,46 @@
+name: Check and package
+
+# Every push and pull request is tested and built. Nothing here can change the live site.
+#   develop  → tested, then put on the "preview" branch for trying out
+#   main     → tested, then packaged on the "dist" branch and tagged build-<version>,
+#              but only when package.json has a new version number
+# Going live is a separate button in the hub repository. See docs/DEPLOY.md.
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-${{ github.ref }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Test the built app in Chrome, stems included
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install --no-save --silent playwright-core@1.55.0
+          CHROME="$(which google-chrome)" node tests/e2e/run.js dist
+      - uses: actions/upload-artifact@v4
+        with: { name: ko-sample-forge, path: dist }
+      - name: Publish the package
+        if: github.event_name != 'pull_request'
+        run: bash tools/package.sh "${GITHUB_REF_NAME}"
+      - name: If something failed
+        if: failure()
+        run: echo "::error::The check failed, so nothing was packaged and the live site is unchanged. Open the red step above to see why."

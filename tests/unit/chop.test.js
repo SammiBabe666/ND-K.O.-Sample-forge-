@@ -1,0 +1,15 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import * as C from '../../app/js/core/chop.js';
+import { drums, tone } from './helpers.js';
+
+for (const bpm of [87, 120, 140, 172]) test(`tempo of a ${bpm} beat is found`, () => { const { audio } = drums(bpm, 16), r = C.detectBpm(audio); assert.ok(r && (Math.abs(r.bpm - bpm) < 0.6 || Math.abs(r.bpm * 2 - bpm) < 0.6 || Math.abs(r.bpm - bpm * 2) < 0.6), JSON.stringify(r)); });
+test('a trimmed loop gives an exact tempo from its own length', () => { const r = C.detectBpm(drums(120, 8).audio); assert.equal(r.wholeLoop, true); assert.ok(Math.abs(r.bpm % 60) < 0.01, r.bpm); });
+test('no tempo is claimed for a steady tone or silence', () => { assert.equal(C.detectBpm({ rate: 44100, ch: [new Float32Array(44100 * 3)] }), null); const t = C.detectBpm(tone(220, 4)); assert.ok(!t || t.confidence < 0.35, JSON.stringify(t)); });
+test('hits are found within 12 ms of where they were played', () => { const { audio, hits } = drums(120, 8), f = C.transients(audio, { sensitivity: 0.7 }); for (const h of hits) assert.ok(f.some(p => Math.abs(p - h) < 0.012 * 44100), 'missed hit at ' + h / 44100); assert.ok(f.length <= hits.length + 1, `${f.length} for ${hits.length}`); });
+test('lower sensitivity finds fewer hits', () => { const { audio } = drums(100, 8); assert.ok(C.transients(audio, { sensitivity: 0.1 }).length < C.transients(audio, { sensitivity: 0.9 }).length); });
+test('automatic chop covers the region with no gaps or overlaps', () => { const { audio } = drums(110, 8), s = C.autoChop(audio, { start: 1000, end: 100000 }, 'transients', { sensitivity: 0.6 }); assert.equal(s[0][0], 1000); assert.equal(s.at(-1)[1], 100000); for (let i = 1; i < s.length; i++) assert.equal(s[i][0], s[i - 1][1]); assert.ok(s.length > 4); });
+test('equal parts: exact count, no lost samples', () => { for (const n of [1, 3, 16, 64]) { const s = C.equalParts(0, 100003, n); assert.equal(s.length, n); assert.equal(s.at(-1)[1], 100003); } });
+test('beat grid: 1/4 1/8 1/16 1/32 and custom at 120', () => { const end = 4 * 44100; for (const [d, n] of [[4, 8], [8, 16], [16, 32], [32, 64], [12, 24]]) { const s = C.grid(0, end, 44100, 120, d); assert.equal(s.length, n, 'division ' + d); assert.equal(s[1][0], Math.round(4 * 44100 / n)); } });
+test('beat grid can start later, and refuses nonsense', () => { const s = C.grid(0, 88200, 44100, 120, 4, 5000); assert.deepEqual(s[0], [0, 5000]); assert.equal(s[1][0], 5000); assert.deepEqual(C.grid(0, 88200, 44100, 0, 4), []); });
+test('silence chop returns only the sounding parts', () => { const r = 44100, a = new Float32Array(r * 3); for (const t of [0.5, 1.5, 2.3]) for (let i = 0; i < r * 0.3; i++) a[Math.round(t * r) + i] = 0.4 * Math.sin(i / 9); const s = C.autoChop({ rate: r, ch: [a] }, { start: 0, end: r * 3 }, 'silence'); assert.equal(s.length, 3); assert.ok(Math.abs(s[1][0] / r - 1.5) < 0.01); });
+test('manual cuts: sorted, de-duplicated, ends ignored', () => { assert.deepEqual(C.toSlices([500, 100, 500, 0, 1000], 0, 1000), [[0, 100], [100, 500], [500, 1000]]); });
