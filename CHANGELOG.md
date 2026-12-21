@@ -2,6 +2,12 @@
 
 Newest first. Every release needs a section here with the same number as `package.json`, or the build stops.
 
+## 1.1.2
+
+21 December 2026.
+
+- A PayPal button beside the yellow Buy Me a Coffee button in the top bar. Both PayPal buttons now go straight to Nola Drift's PayPal page
+
 ## 1.1.1
 
 21 December 2026.
