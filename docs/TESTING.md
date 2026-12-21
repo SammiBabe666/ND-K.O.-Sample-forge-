@@ -4,6 +4,8 @@
 
 `node tests/e2e/run.js [folder] [a song]`: opens the real app in Chrome, imports real files in every format, presses the buttons, then opens the exported files and measures them. It covers 300 samples at once, lengths around 20 and 40 seconds, a set too big for the EP-1320, saving and reopening, backups, a phone-sized screen, and the real stem networks. It also fails if the page contacts anything but its own site and Google Tag Manager.
 
+Google's scripts are blocked during tests, so test runs never count as visitors.
+
 GitHub runs both on every change, using the built copy.
 
 ## What a computer can't test
