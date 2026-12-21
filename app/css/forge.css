@@ -80,4 +80,4 @@ footer{text-align:center;padding:30px 22px 40px;font:12px/1.8 var(--mono);color:
 @media(pointer:coarse){.kb{display:none}}
 footer>*{margin-left:auto!important;margin-right:auto!important;text-align:center}
 .ways{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}.button.pay{display:inline-block;padding:11px 20px;font-size:14px;border:1px solid var(--soft);border-radius:999px;color:var(--ink);text-decoration:none}.button.pay:hover{background:var(--s3)}
-.pp{background:#003087;color:#fff!important;padding:8px 13px;border-radius:999px;white-space:nowrap;text-decoration:none}.pp:hover{background:#0070e0}.pp b{font:italic 700 12px var(--sans)}.pp b i{color:#7fc8ff}
+.paypal{background:#003087;color:#fff!important;padding:8px 13px;border-radius:999px;white-space:nowrap;text-decoration:none}.paypal:hover{background:#0070e0}.paypal b{font:italic 700 12px var(--sans)}.paypal b i{color:#7fc8ff}

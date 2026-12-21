@@ -2,7 +2,7 @@
 
 Newest first. Every release needs a section here with the same number as `package.json`, or the build stops.
 
-## 1.1.2
+## 1.1.3
 
 21 December 2026.
 
