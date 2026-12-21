@@ -9,7 +9,7 @@ let seq = 0;
 export const newId = p => p + Date.now().toString(36) + (seq++).toString(36) + Math.random().toString(36).slice(2, 7);
 export const now = () => new Date().toISOString();
 
-export const newProject = name => ({ schema: SCHEMA, id: newId('p'), name: name || 'Untitled project', created: now(), modified: now(), devices: ['ep133'], budgets: {}, samples: [], collections: [], export: { ...EXPORT } });
+export const newProject = name => ({ schema: SCHEMA, id: newId('p'), name: name || 'Untitled project', created: now(), modified: now(), devices: [], budgets: {}, samples: [], collections: [], export: { ...EXPORT } });
 export const EXPORT = Object.freeze({ naming: 'number', startSlot: 1, layout: 'device', folders: true, manifest: true, report: true });
 export const newSample = (file, name) => ({ id: newId('s'), fileId: file.id, name: cleanName(stem(name || file.name)), kind: guessKind(name || file.name), collection: '', out: { ...DEFAULT_OUT }, edit: { ...DEFAULT_EDIT }, chop: { bpm: null, first: 0, slices: [], use: true } });
 

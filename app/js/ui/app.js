@@ -37,7 +37,8 @@ function drawStation() {
   const el = $('#station'); el.setAttribute('aria-labelledby', 'tab-' + S.tab); paint(el, stations[S.tab]());
   const m = { edit: mountEditor, chop: mountChop }[S.tab]; if (m) { wave = m({ seek: f => A.seekFrame(S.cur, f), playSlice, cutAt }); if (wave && waveView && waveView.f === wave.f.id) wave.view(waveView.from, waveView.to); }
 }
-function go(tab) { if (!stations[tab]) return; const ch = S.tab !== tab; S.tab = tab; if (ch) { drawStation(); const t = $('#tab-' + tab); t.scrollIntoView({ block: 'nearest', inline: 'center' }); const y = $('#tabs').getBoundingClientRect().top + scrollY - 4; if (scrollY > y) scrollTo({ top: y }); } }
+function go(tab) { if (!stations[tab]) return; const ch = S.tab !== tab; S.tab = tab; if (ch) { drawStation(); const t = $('#tab-' + tab); t.scrollIntoView({ block: 'nearest', inline: 'center' }); toStation(); } }
+function toStation() { const y = $('.wrap .bar').getBoundingClientRect().bottom + scrollY; if (scrollY > y) scrollTo({ top: y }); }
 onState(w => { drawBar(); if (w !== 'bar') { drawStation(); drawPlayer(); } });
 
 function drawPlayer() {
@@ -139,7 +140,8 @@ const acts = {
   projects: projectsDialog, newproj: async () => { closeDialog(); P.clear(); await freshProject('Untitled project'); go('import'); $('#pname').select(); }, importbackup: () => $('#pickbackup').click(),
   popen: async v => { const p = await store.projects.get(v); closeDialog(); P.clear(); await openProject(p); go(S.p.samples.length ? 'samples' : 'import'); }, pdup: async v => { const c = await store.projects.duplicate(v); toast(`made "${c.name}".`); projectsDialog(); }, pback: async v => { const p = await store.projects.get(v); backup([p], p.name); }, backupall: async () => backup(await store.projects.all(), 'all projects'),
   pdel: async v => { const p = await store.projects.get(v); if (!await ask('delete this project?', `"${p.name}" and its ${p.samples.length} sounds will be gone from this browser. this can't be undone, so make a backup first if you're not sure.`, 'delete it', true)) return projectsDialog(); if (v === S.p.id) { S.p.samples = []; } await store.projects.remove(v); if (v === S.p.id) { P.clear(); S.saved = 'saved'; const n = (await store.projects.all())[0]; n ? await openProject(n) : await freshProject('Untitled project'); } projectsDialog(); },
-  dev: v => commit(p => { p.devices = p.devices.includes(v) ? p.devices.filter(x => x !== v) : S.db.devices.map(d => d.id).filter(x => x === v || p.devices.includes(x)); }), common: commonDialog,
+  devmore: () => { S.choosing = !S.choosing; refresh('station'); },
+  dev: v => { if (!S.p.devices.includes(v)) S.choosing = false; commit(p => { p.devices = p.devices.includes(v) ? p.devices.filter(x => x !== v) : S.db.devices.map(d => d.id).filter(x => x === v || p.devices.includes(x)); }); if (S.tab === 'devices') toStation(); }, common: commonDialog,
   open: v => { A.selectSample(v); go('edit'); refresh('station'); }, step: v => { const l = S.p.samples, i = l.findIndex(s => s.id === S.cur); A.selectSample(l[(i + +v + l.length) % l.length].id); refresh('station'); }, rowplay: v => { if (S.cur === v && P.state.playing) return P.pause(); A.selectSample(v); $$('.stbl tr').forEach(r => r.classList.toggle('cur', !!$(`[data-sel="${v}"]`, r))); A.audition(v); },
   zoom: v => { if (!wave) return; const s = sample(), f = fact(s); v === 'in' ? wave.zoom(0.5, A.head(s.id) != null ? Math.max(0, Math.min(wave.w, wave.x(A.head(s.id)))) : undefined) : v === 'out' ? wave.zoom(2) : v === 'fit' ? wave.fit() : wave.focus(s.edit.start, s.edit.end ?? f.frames); },
   mark: v => { const s = sample(), f = fact(s); if (v === 'reset') return commit(() => { Object.assign(sample().edit, { start: 0, end: null }); }); const h = headFrame(); if (h == null) return; setFrame(v, h / f.rate); },

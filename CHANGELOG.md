@@ -2,6 +2,15 @@
 
 Newest first. Every release needs a section here with the same number as `package.json`, or the build stops.
 
+## 1.1.0
+
+21 December 2026.
+
+- Choose your sampler and the others disappear, on the devices, memory and export pages. "Change or add a sampler" brings them back
+- New projects start by asking which sampler you have, instead of assuming the EP-133
+- The three-way comparison table is folded away until you open it
+- Always opens on the secure address, so saved projects stay in one place
+
 ## 1.0.0
 
 21 December 2026. The first version.
