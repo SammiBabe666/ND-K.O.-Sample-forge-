@@ -1,0 +1,35 @@
+import { html, raw, seg, $ } from './dom.js';
+import { S, sample, fact } from './state.js';
+import { processing, verdict, picker, nothing } from './panels.js';
+import { plan, head } from './audition.js';
+import { Wave } from './wave.js';
+import { commit } from './state.js';
+import { secs } from '../core/compat.js';
+
+export function editor() {
+  if (!S.p.samples.length) return nothing('bring in a sound, then shape it here.');
+  const s = sample(), f = fact(s); if (!f) return html`${picker()}<div class="empty">the audio for this sample isn't in this browser any more. import the file again, or bring back a backup.</div>`;
+  const e = s.edit, end = e.end ?? f.frames, item = plan(s.id).one, t = fr => (fr / f.rate).toFixed(3);
+  return html`${picker()}<div class="cols w"><div class="stack"><section class="panel" aria-labelledby="ed"><h2 id="ed">shape it</h2>
+  <div class="wave" id="wave"><canvas role="img" aria-label="waveform of ${s.name}. use the number boxes below to set the start and end"></canvas></div>
+  <div class="wavebar"><button type="button" class="btn sm ic" data-a="zoom" data-v="in" aria-label="zoom in">+</button><button type="button" class="btn sm ic" data-a="zoom" data-v="out" aria-label="zoom out">−</button><button type="button" class="btn sm" data-a="zoom" data-v="part">fit selection</button><button type="button" class="btn sm" data-a="zoom" data-v="fit">whole file</button><span class="t">keeping ${secs((end - e.start) / f.rate)} of ${secs(f.frames / f.rate)}</span></div>
+  <div class="f mt"><span class="l">start and end</span><div class="row"><input type="number" id="est" data-frame="start" min="0" step="0.001" value="${t(e.start)}" aria-label="start in seconds"><span class="unit">to</span><input type="number" id="een" data-frame="end" min="0" step="0.001" value="${t(end)}" aria-label="end in seconds"><span class="unit">seconds</span></div><div class="h row"><button type="button" class="btn sm" data-a="mark" data-v="start">start = line</button><button type="button" class="btn sm" data-a="mark" data-v="end">end = line</button><button type="button" class="btn sm" data-a="findsound">trim the silence</button><button type="button" class="btn sm" data-a="mark" data-v="reset">whole file</button></div></div>
+  <div class="f"><label class="l" for="fin">fade in</label><div class="row"><span class="nw"><input type="number" id="fin" data-s="edit.fadeIn" data-t="num" min="0" max="600" step="0.01" value="${e.fadeIn}"><span class="unit">seconds</span></span><span class="nw"><label class="unit" for="fout">fade out</label><input type="number" id="fout" data-s="edit.fadeOut" data-t="num" min="0" max="600" step="0.01" value="${e.fadeOut}"><span class="unit">seconds</span></span></div></div>
+  <div class="f"><span class="l">direction</span>${seg('edit.reverse', e.reverse, [[false, 'forwards'], [true, 'backwards']])}</div>
+  <div class="f up"><span class="l">loop points</span><div class="row">${e.loop ? html`<input type="number" id="lst" data-frame="loop.start" min="0" step="0.001" value="${t(e.loop.start)}" aria-label="loop start in seconds"><span class="unit">to</span><input type="number" id="len2" data-frame="loop.end" min="0" step="0.001" value="${t(e.loop.end)}" aria-label="loop end in seconds"><button type="button" class="btn sm" data-a="loop" data-v="crop">keep only the loop</button><button type="button" class="btn sm" data-a="loop" data-v="off">remove</button>` : html`<button type="button" class="btn sm" data-a="loop" data-v="on">add a loop</button>`}</div><p class="h">${e.loop ? 'saved in the wav as a standard loop marker. teenage engineering doesn\'t say whether the samplers read it, so "keep only the loop" is the sure way.' : 'marks the part that should go round and round.'}</p></div></section>
+  <section class="panel"><h3>try it another way</h3><p class="small">just for listening. nothing changes unless you keep it.</p><div class="f"><span class="l">channels</span>${seg('channels', S.hear?.channels || '', [['', 'as set'], ['stereo', 'stereo'], ['mono', 'mono'], ['left', 'left'], ['right', 'right']], 'data-hear')}</div><div class="f"><span class="l">sample rate</span>${seg('rate', S.hear?.rate || '', [['', 'as set'], [11025, '11k'], [16000, '16k'], [22050, '22k'], [26250, '26k'], [32000, '32k'], [46875, '46k']], 'data-hear')}</div>${S.hear ? html`<button type="button" class="btn go sm" data-a="keephear">keep this</button>` : ''}</section></div>
+  <div class="stack"><section class="panel" aria-labelledby="pr"><h2 id="pr">process it</h2>${processing(s, f, item)}</section><section class="panel" aria-labelledby="vr"><h2 id="vr" class="mb">what you'll get</h2>${verdict(item, f)}<div class="row mt"><button type="button" class="btn" data-a="onewav">export this wav</button><button type="button" class="btn" data-a="toall">use these settings on every sample</button></div></section></div></div>`;
+}
+let live = null;
+export function mountEditor(w) {
+  const s = sample(), f = fact(s), box = $('#wave'); if (!s || !f || !box) return null; live = null;
+  const cur = () => { const e = sample(s.id)?.edit || s.edit, v = { start: e.start, end: e.end ?? f.frames, loop: e.loop && { ...e.loop } }; if (live) { if (live.id === 'start') v.start = Math.min(live.at, v.end - 16); if (live.id === 'end') v.end = Math.max(live.at, v.start + 16); if (live.id === 'ls') v.loop.start = Math.max(v.start, Math.min(live.at, v.loop.end - 16)); if (live.id === 'le') v.loop.end = Math.min(v.end, Math.max(live.at, v.loop.start + 16)); } return v; };
+  const wave = new Wave(box, f, {
+    handles: () => { const c = cur(); return [{ id: 'start', at: c.start, color: '#ecebe6', side: 1 }, { id: 'end', at: c.end, color: '#ecebe6', side: -1 }, ...(c.loop ? [{ id: 'ls', at: c.loop.start, color: '#a98bff', side: 1, label: 'loop' }, { id: 'le', at: c.loop.end, color: '#a98bff', side: -1 }] : [])]; },
+    under: (g, x, h) => { const c = cur(); if (c.loop) { g.fillStyle = 'rgba(169,139,255,.14)'; g.fillRect(x(c.loop.start), 0, x(c.loop.end) - x(c.loop.start), h); } },
+    over: (g, x, h) => { const c = cur(), a = x(c.start), b = x(c.end), e = sample(s.id)?.edit || s.edit; g.fillStyle = 'rgba(9,8,11,.78)'; if (a > 0) g.fillRect(0, 0, a, h); if (b < 1e5) g.fillRect(b, 0, 1e5, h); g.strokeStyle = 'rgba(236,235,230,.7)'; g.lineWidth = 1.5; g.beginPath(); if (e.fadeIn) { g.moveTo(a, h - 14); g.lineTo(x(Math.min(c.end, c.start + e.fadeIn * f.rate)), 2); } if (e.fadeOut) { g.moveTo(x(Math.max(c.start, c.end - e.fadeOut * f.rate)), 2); g.lineTo(b, h - 14); } g.stroke(); },
+    head: () => head(s.id), tap: fr => w.seek(fr), move: (id, at) => { live = { id, at }; },
+    drop: (id, at) => { if (at == null) { live = null; return; } live = { id, at }; const c = cur(); live = null; commit(() => { const e = sample(s.id).edit; e.start = c.start; e.end = c.end >= f.frames ? null : c.end; e.loop = c.loop; if (e.loop && (e.loop.end <= e.start || e.loop.start >= c.end)) e.loop = null; else if (e.loop) { e.loop.start = Math.max(e.loop.start, e.start); e.loop.end = Math.min(e.loop.end, c.end); } }); }
+  });
+  return wave;
+}

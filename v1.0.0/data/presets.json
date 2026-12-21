@@ -1,0 +1,17 @@
+{
+  "about": "Starting points. A preset only fills in the processing settings; nothing is applied to the original file. Add your own here, or save them from inside the app.",
+  "presets": [
+    { "id": "witch-house", "name": "Witch House Samples", "why": "Dark and thick: 26,250 Hz takes the shine off, the limiter pushes it forward.", "set": { "rate": 26250, "bits": 16, "channels": "mono", "normalize": true, "normDb": -0.5, "gainDb": 3, "limit": true, "fadeOut": 0.02 } },
+    { "id": "haunted-vocals", "name": "Haunted Vocals", "why": "Mono and clear enough to understand, with the dead air cut from both ends.", "set": { "rate": 32000, "bits": 16, "channels": "mono", "normalize": true, "normDb": -1, "silence": "edges", "silenceDb": -48, "fadeIn": 0.01, "fadeOut": 0.15 } },
+    { "id": "cathedral", "name": "Cathedral Ambience", "why": "Keeps the full width and the long tail. Uses the most memory.", "set": { "rate": 46875, "bits": 16, "channels": "stereo", "normalize": true, "normDb": -3, "fadeIn": 0.3, "fadeOut": 1.5 } },
+    { "id": "medieval", "name": "Medieval Instruments", "why": "Natural, un-squashed notes with a short fade. Mono, so more voices can ring together.", "set": { "rate": 46875, "bits": 16, "channels": "mono", "normalize": true, "normDb": -2, "silence": "edges", "silenceDb": -55, "fadeOut": 0.08 } },
+    { "id": "lofi-tape", "name": "Lo-Fi Tape", "why": "22,050 Hz and 12-bit steps: soft top, a little grain.", "set": { "rate": 22050, "bits": 12, "channels": "mono", "normalize": true, "normDb": -1.5, "gainDb": 2, "limit": true, "dither": false } },
+    { "id": "industrial", "name": "Industrial Noise", "why": "Driven hard into the limiter at a low rate, so the edges fold in.", "set": { "rate": 16000, "bits": 12, "channels": "mono", "normalize": true, "normDb": -0.3, "gainDb": 9, "limit": true, "dither": false } },
+    { "id": "dream-eater", "name": "Dream Eater", "why": "Wide and soft-edged: slow fades at both ends.", "set": { "rate": 32000, "bits": 16, "channels": "stereo", "normalize": true, "normDb": -3, "fadeIn": 0.25, "fadeOut": 0.8 } },
+    { "id": "dark-ambient", "name": "Dark Ambient", "why": "Low rate, stereo: long beds that don't eat the memory.", "set": { "rate": 22050, "bits": 16, "channels": "stereo", "normalize": true, "normDb": -4, "fadeIn": 0.5, "fadeOut": 1 } },
+    { "id": "jungle", "name": "Jungle Breaks", "why": "Punchy and gritty like an old rack sampler, tight at the start.", "set": { "rate": 26250, "bits": 12, "channels": "mono", "normalize": true, "normDb": -0.3, "gainDb": 3, "limit": true, "silence": "edges", "silenceDb": -42, "dither": false } },
+    { "id": "dnb", "name": "Drum & Bass", "why": "Full rate for the snap, limited loud, mono so the low end stays solid.", "set": { "rate": 46875, "bits": 16, "channels": "mono", "normalize": true, "normDb": -0.3, "gainDb": 4, "limit": true, "fadeOut": 0.01 } },
+    { "id": "cinematic", "name": "Cinematic Textures", "why": "Full quality, stereo, gentle level with room to breathe.", "set": { "rate": 46875, "bits": 16, "channels": "stereo", "normalize": true, "normDb": -6, "fadeIn": 0.1, "fadeOut": 1 } },
+    { "id": "ritual-perc", "name": "Ritual Percussion", "why": "Tight start, natural tail, mono for the most voices.", "set": { "rate": 32000, "bits": 16, "channels": "mono", "normalize": true, "normDb": -1, "silence": "edges", "silenceDb": -45, "fadeOut": 0.05 } }
+  ]
+}
