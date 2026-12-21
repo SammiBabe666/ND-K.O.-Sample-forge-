@@ -2,6 +2,12 @@
 
 Newest first. Every release needs a section here with the same number as `package.json`, or the build stops.
 
+## 1.1.1
+
+21 December 2026.
+
+- A "PayPal or Venmo" button beside Buy Me a Coffee at the foot of the page. It opens the hub's home page with PayPal's form, so this page still never loads anyone else's code
+
 ## 1.1.0
 
 21 December 2026.

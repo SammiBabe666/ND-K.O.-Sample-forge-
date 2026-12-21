@@ -1,6 +1,6 @@
 {
   "name": "nola-drift-ko-sample-forge",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "K.O. Sample Forge by Nola Drift: sample preparation for the EP-133, EP-1320 and EP-40. Unofficial.",
   "private": true,
   "type": "module",

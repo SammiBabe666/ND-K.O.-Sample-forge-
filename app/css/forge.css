@@ -79,3 +79,5 @@ footer{text-align:center;padding:30px 22px 40px;font:12px/1.8 var(--mono);color:
 @media(max-width:1000px){.vh2{display:none}}
 @media(pointer:coarse){.kb{display:none}}
 footer>*{margin-left:auto!important;margin-right:auto!important;text-align:center}
+.ways{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}.button.pay{display:inline-block;padding:11px 20px;font-size:14px;border:1px solid var(--soft);border-radius:999px;color:var(--ink);text-decoration:none}.button.pay:hover{background:var(--s3)}
+/* PayPal's form opens on the hub's home page: this page allows no outside code, which is how it promises your audio stays here */
